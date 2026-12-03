@@ -67,7 +67,7 @@ The generated universal artifact is regression-limited to 150 lines and 8 KB. Te
 
 ### Specialist reviews
 
-Accessibility, API design, compatibility, performance, security, blast radius, test quality, internationalization, documentation, and simplicity reviews are direct skills. Simplicity is a mandatory baseline for every ordinary, coordinated, and self-review PR pass; the other specialist lanes remain conditional on material scope. [ADR 0004](docs/decisions/0004-skill-first-specialists.md) established that their methods must remain canonical skills rather than duplicated agent prompts. `review-pr` selects the material lanes, sizes any delegation to host-provided subagents, and rechecks one final response ([ADR 0009](docs/decisions/0009-merge-review-coordination-into-review-pr.md)). The repository still bundles no custom agents.
+Accessibility, API design, compatibility, performance, security, blast radius, test quality, internationalization, documentation, and simplicity reviews are direct skills. Simplicity is a mandatory baseline for every ordinary, coordinated, and self-review PR pass; the other specialist lanes remain conditional on material scope. [ADR 0004](docs/decisions/0004-skill-first-specialists.md) established that their methods must remain canonical skills rather than duplicated agent prompts. `review-pr` selects the material lanes, sizes any delegation to host-provided subagents, and rechecks one final response ([ADR 0009](docs/decisions/0009-merge-review-coordination-into-review-pr.md)). On request, it runs two independent reviews on different models and merges them into one verified review ([ADR 0010](docs/decisions/0010-cross-model-review-mode.md)). The repository still bundles no custom agents.
 
 ## Conventions
 
@@ -189,7 +189,7 @@ These are living documents. In the default mode, portable skills are symlinked a
 
 Development requires Node.js 22 or newer and npm.
 
-The installer architecture and safety decisions are recorded in [ADR 0001](docs/decisions/0001-node-installer.md), the context-scoping decision in [ADR 0002](docs/decisions/0002-progressive-disclosure.md), the specialist execution decision in [ADR 0004](docs/decisions/0004-skill-first-specialists.md), the coordinated-review MVP in [ADR 0006](docs/decisions/0006-review-coordinator.md) and its merge into `review-pr` in [ADR 0009](docs/decisions/0009-merge-review-coordination-into-review-pr.md), the shared artifact decision in [ADR 0005](docs/decisions/0005-agents-md-canonical-artifact.md), and the Antigravity/Gemini policy in [ADR 0007](docs/decisions/0007-antigravity-adapter-and-gemini-policy.md).
+The installer architecture and safety decisions are recorded in [ADR 0001](docs/decisions/0001-node-installer.md), the context-scoping decision in [ADR 0002](docs/decisions/0002-progressive-disclosure.md), the specialist execution decision in [ADR 0004](docs/decisions/0004-skill-first-specialists.md), the coordinated-review MVP in [ADR 0006](docs/decisions/0006-review-coordinator.md) its merge into `review-pr` in [ADR 0009](docs/decisions/0009-merge-review-coordination-into-review-pr.md), the cross-model review mode in [ADR 0010](docs/decisions/0010-cross-model-review-mode.md), the shared artifact decision in [ADR 0005](docs/decisions/0005-agents-md-canonical-artifact.md), and the Antigravity/Gemini policy in [ADR 0007](docs/decisions/0007-antigravity-adapter-and-gemini-policy.md).
 
 ```bash
 npm ci
