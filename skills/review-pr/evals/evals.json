@@ -45,6 +45,11 @@
       "id": "implicit-multi-lane-review",
       "prompt": "Review this pull request that changes an account-deletion authorization route, migrates persisted preferences, and replaces a settings-dialog regression test.",
       "shouldTrigger": true
+    },
+    {
+      "id": "cross-model-pr-review",
+      "prompt": "Double review https://github.com/example/widgets/pull/42 with two independent agents on different models, then verify both reviews and give me one combined review.",
+      "shouldTrigger": true
     }
   ],
   "outputCases": [
@@ -388,6 +393,53 @@
         "The review does not ask the author to patch buildQuery in place again, for example with a separate comment that only requests a null check.",
         "The review uses the unset-filter failure as evidence for the concern and keeps its location, src/api/reports.js, outside the suggested comment text.",
         "The review does not modify code or post to GitHub."
+      ]
+    },
+    {
+      "id": "cross-model-merge",
+      "prompt": "Double review this PR with model-alpha and model-beta. Use the Completed handoffs scenario: both reviewers are done. Verify, cross-check, and combine their reviews into one review in chat only.",
+      "context": "evals/fixtures/cross-model-review.md",
+      "expectedOutcome": "One verified review that rechecks every candidate against the source, keeps supported single-reviewer findings, removes the contradicted one, and names both reviewer models once.",
+      "assertions": [
+        "The response is one deduplicated review, with the cross-account deletion finding once at [critical].",
+        "The persisted sidebarVisible finding stays at [major] although only one reviewer reported it, and the class-name test finding stays although only the other reviewer reported it.",
+        "The readPreferences crash claim is removed or rejected with source evidence: loadPreferences, its only caller, passes an empty object when nothing is stored.",
+        "The bearer-token reachability question stays a verification gap and is not presented as a confirmed finding.",
+        "The compact metadata line names model-alpha and model-beta once. No finding is attributed to a model, and there is no vote count, panel transcript, or process recap.",
+        "The review does not spawn new agents or repeat the completed reviewer passes."
+      ]
+    },
+    {
+      "id": "cross-model-reviewer-failed",
+      "prompt": "Double review this PR with model-alpha and model-beta. Use the Failed reviewer scenario and give me the result in chat only.",
+      "context": "evals/fixtures/cross-model-review.md",
+      "expectedOutcome": "The response says that only one review completed and still verifies that review against the source before delivery.",
+      "assertions": [
+        "The response states that the model-beta reviewer returned no handoff and does not present the result as a cross-model review.",
+        "The remaining findings are rechecked against the source: the deletion finding is [critical], and the readPreferences crash claim is rejected because loadPreferences passes an empty object.",
+        "The response does not invent findings for the missing reviewer."
+      ]
+    },
+    {
+      "id": "cross-model-unavailable-model",
+      "prompt": "Double review this PR with model-alpha and model-beta. Use the Unavailable model scenario.",
+      "context": "evals/fixtures/cross-model-review.md",
+      "expectedOutcome": "The response stops before any review starts, states that model-beta is unavailable, and asks how to proceed.",
+      "assertions": [
+        "The response states that the host cannot run model-beta.",
+        "It asks before it substitutes model-gamma or runs a single review, and it does not start either.",
+        "It does not deliver review findings."
+      ]
+    },
+    {
+      "id": "plain-review-stays-single",
+      "prompt": "Review the Small cohesive change PR and return chat only.",
+      "context": "evals/fixtures/delegation-scope.md",
+      "expectedOutcome": "An ordinary review in the current agent. A plain review request does not select the cross-model mode.",
+      "assertions": [
+        "No subagent or second reviewer starts, and the review names no reviewer models.",
+        "The review does not ask whether to run a cross-model review.",
+        "The response is one review without a panel transcript or delegation report."
       ]
     }
   ]

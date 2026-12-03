@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review another person's GitHub PR read-only with accessibility, deletion-first simplicity, consumer analysis, and copy-pasteable findings. Use iterate-pr-review for iteration on user-authored PRs or explicitly owned fix-and-push loops. General, panel, coordinated, and multi-lane PR reviews start here.
+description: Review another person's GitHub PR read-only with accessibility, deletion-first simplicity, consumer analysis, and copy-pasteable findings. Use iterate-pr-review for iteration on user-authored PRs or explicitly owned fix-and-push loops. General, panel, coordinated, multi-lane, and cross-model PR reviews start here.
 ---
 
 # Review PR
@@ -32,7 +32,7 @@ Review a GitHub pull request without changing it.
    - Use `review-test-quality` when behavioral evidence, UI semantics, regression coverage, mocks, or verification quality are material to the change.
    - Use `review-internationalization` for user-facing translations, locale formatting, pluralization, or directional UI.
    - Use `review-documentation` when public or developer documentation, examples, migration guidance, or meaningful code comments change.
-10. Decide how to run the selected methods. Loading a skill does not require spawning an agent; apply each method in the current agent by default. Consider delegation only when the user asks for a panel, a coordinated review, or independent reviewers, or when two or more selected lanes are independent and material. The simplicity baseline does not count toward that threshold. In those cases, follow [Delegation sizing](#delegation-sizing).
+10. Decide how to run the selected methods. Loading a skill does not require spawning an agent; apply each method in the current agent by default. Consider delegation only when the user asks for a panel, a coordinated review, or independent reviewers, or when two or more selected lanes are independent and material. The simplicity baseline does not count toward that threshold. In those cases, follow [Delegation sizing](#delegation-sizing). When the user asks for a cross-model review, follow [Cross-model review](#cross-model-review) instead.
 11. For the simplicity pass and each specialist method or delegated investigation, request an internal handoff with structured findings, verification gaps, and an explicit no-findings result. Do not let a specialist create a separate review artifact or return a user-facing path.
 12. Hold an evidence review, not a vote. Group duplicate or conflicting candidates. Recheck each one against the pinned diff, consumers, repository policy, and existing feedback. For a disputed, cross-domain, `[critical]`, or `[major]` candidate, inspect the source directly or request a narrow recheck. Agreement between reviewers never confirms a finding. Normalize severity with the code-review reference instead of preserving a specialist label, remove duplicates, and keep unproven concerns as verification gaps. This workflow owns prioritization and the single delivery.
 13. Refresh the remote review state used, then re-read field-limited PR metadata. If either captured SHA changed, refresh the snapshot and repeat the review. Otherwise, account for new or resolved feedback.
@@ -52,10 +52,21 @@ When the request supplies a pinned snapshot, a completed core-review result, or 
 - Give each delegated investigation its question, bounded scope, applicable skills, required evidence, and the same pinned snapshot. Ask it to return the repository, base revision, head revision, target audience, and scope checked unchanged. Do not share another lane's conclusions before its first pass. Specialists return new investigation needs instead of spawning their own agents.
 - Do not add a delegation report to the final review unless the user requests it.
 
+## Cross-model review
+
+Use this mode only when the user asks for a double, dual, two-agent, or cross-model review, or names two reviewer models. A plain review request never selects it. Keep every other limit in the request.
+
+1. Settle the reviewer models before any spawn. Use the models and settings that the user names. When the user names none, use the current model and a model from a different provider if the host offers one. Otherwise use two fresh subagents on the current model and say so. If the host cannot run a named model, or cannot spawn subagents, say so and ask before you substitute a model or run a single review.
+2. Do steps 1 to 3 and step 5 once in the current agent, so both reviewers get the same pinned snapshot and the same previous feedback.
+3. Start both reviewers in parallel with the same brief: the pinned snapshot, the previous feedback, the request limits, and this skill. If a reviewer cannot load skills, give it the code-review reference and the `review-simplicity` method in the brief. Tell each reviewer to follow steps 1, 2, 4, and 6 to 9 on the supplied snapshot as a single review, without delegation and without delivery, and to return the handoff in step 11 with the severity, location, and evidence of each finding. Do not share one reviewer's conclusions with the other.
+4. Wait for both handoffs. If a reviewer fails or returns no usable handoff, do not present the result as a cross-model review. Say that only one review completed, and deliver it only after the evidence review below.
+5. Do step 12 on the two handoffs. Inspect the source for every candidate, not only for disputed ones. A finding that only one reviewer reported gets the same recheck and keeps its place when the source supports it. Agreement does not confirm a finding, and disagreement does not reject one. Remove a finding that the source contradicts. When the reviewers give different severities, decide with the code-review reference.
+6. Finish with steps 13 to 16. Another round keeps this mode.
+
 ## Output format
 
 Use the full-review format in `draft-review-comment`: **Overall**, **Previous feedback**, and **Actions and suggested comments**. Give the reader a short assessment, then clearly separate existing discussion from new findings and text ready to paste. A result with no new findings must still flag earlier feedback that needs a change, reply, or verification. Preserve a request for comments only instead of forcing a full report.
 
 When the approach needs rethinking, lead **Overall** with that verdict and the decision that the author needs to make. Make it the first action, as a **PR comment**. Give a separate action only to a finding that stays valid after the change of approach. A defect in code that the decision would remove or replace is evidence inside the approach concern, with no action, severity, or suggested comment of its own. Say that the detailed review is deferred. When the approach is acceptable with limits, name the limits in **Overall**. Do not add an approach remark to a review whose approach is sound.
 
-State the repository, pinned base and head revisions, and target audience once in one compact line. Keep them, severity, and exact locations outside suggested comments. Include evidence needed to support an action or explain uncertainty, but move optional technical detail out of the main reading path. Do not repeat the same concern as both an old thread and a new finding. Do not include a panel transcript, vote count, model attribution, process recap, or separate specialist reports.
+State the repository, pinned base and head revisions, and target audience once in one compact line. In a cross-model review, add the two reviewer models to that line. Keep them, severity, and exact locations outside suggested comments. Include evidence needed to support an action or explain uncertainty, but move optional technical detail out of the main reading path. Do not repeat the same concern as both an old thread and a new finding. Do not include a panel transcript, vote count, per-finding model attribution, process recap, or separate specialist reports.

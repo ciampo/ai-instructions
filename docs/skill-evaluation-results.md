@@ -1,6 +1,6 @@
 # Skill Evaluation Results
 
-Status: partial overall. The PR #151 required-loads campaign raised the review-pr skill-load checks on Sonnet from 3 of 40 to 38 of 40 and found no gap on Sol 6.2, with assertions unchanged on both. The PR #150 review-churn campaign passed all 69 assertions of its four new output cases, against 47 of 69 on its base, with two control cases not worse. The PR #149 approach-first campaign passed all 63 assertions of its four new output cases, against 44 of 63 on main, with two control cases unchanged. The PR #125 local-loop campaign passed all 57 corrected trigger attempts and all 24 attempts affected by its final discovery change. Its selected output results pass 33 of 45 cases and 171 of 193 assertions, with fixture, trace, grading, and model-execution limits retained. A separate observable host test completed the review-fix-review loop with two fresh reviewers. The PR #122 review-report campaign passed all eight changed-workflow output cases and all 56 assertions after one evaluation-led instruction fix. The PR #121 delegation-sizing campaign passed all six focused output cases, all 25 focused assertions, and all 36 affected trigger attempts. Its paired exact-trunk comparison found 60 equal common output assertions, one improvement, and no regressions; both revisions passed all 36 trigger attempts. Four common review-pr cases remain partial on both revisions because of internal-handoff observability, skill-load ordering, or artifact-format limits. The PR #119 cross-skill campaign passed all 12 focused trigger attempts, both focused output cases, and all 15 output assertions. The earlier PR #115 review-prose campaign passed every output case tied to the changed workflow bodies or API-design boundary fix and all 103 selected trigger cases across 309 attempts. Seven of 99 selected output cases remain partial because six immutable fixtures cannot perform required mutations and one unchanged workflow selected the wrong task-title purpose. A later paired accessibility comparison passed 3 of 3 attempts on both exact trunk and the pull-request revision. Copilot review was deferred at the user's request. The broader direct-versus-coordinated product comparison and Antigravity canary remain unverified.
+Status: partial overall. The PR #154 cross-model campaign passed 45 of 45 assertions of its four new output cases, against 42 of 45 on main, and all 15 trigger attempts on both revisions. The PR #151 required-loads campaign raised the review-pr skill-load checks on Sonnet from 3 of 40 to 38 of 40 and found no gap on Sol 6.2, with assertions unchanged on both. The PR #150 review-churn campaign passed all 69 assertions of its four new output cases, against 47 of 69 on its base, with two control cases not worse. The PR #149 approach-first campaign passed all 63 assertions of its four new output cases, against 44 of 63 on main, with two control cases unchanged. The PR #125 local-loop campaign passed all 57 corrected trigger attempts and all 24 attempts affected by its final discovery change. Its selected output results pass 33 of 45 cases and 171 of 193 assertions, with fixture, trace, grading, and model-execution limits retained. A separate observable host test completed the review-fix-review loop with two fresh reviewers. The PR #122 review-report campaign passed all eight changed-workflow output cases and all 56 assertions after one evaluation-led instruction fix. The PR #121 delegation-sizing campaign passed all six focused output cases, all 25 focused assertions, and all 36 affected trigger attempts. Its paired exact-trunk comparison found 60 equal common output assertions, one improvement, and no regressions; both revisions passed all 36 trigger attempts. Four common review-pr cases remain partial on both revisions because of internal-handoff observability, skill-load ordering, or artifact-format limits. The PR #119 cross-skill campaign passed all 12 focused trigger attempts, both focused output cases, and all 15 output assertions. The earlier PR #115 review-prose campaign passed every output case tied to the changed workflow bodies or API-design boundary fix and all 103 selected trigger cases across 309 attempts. Seven of 99 selected output cases remain partial because six immutable fixtures cannot perform required mutations and one unchanged workflow selected the wrong task-title purpose. A later paired accessibility comparison passed 3 of 3 attempts on both exact trunk and the pull-request revision. Copilot review was deferred at the user's request. The broader direct-versus-coordinated product comparison and Antigravity canary remain unverified.
 
 ## Retained artifacts
 
@@ -22,6 +22,42 @@ Each campaign must record:
 - follow-up links for accepted instruction failures.
 
 Static checks or one successful prompt cannot produce a model-backed `pass` result.
+
+## PR #154 cross-model review campaign
+
+Revision `6209d6d272119fdd910bd780fde987a18d6184ed` passed all 45 assertions of the four new output cases, in three trials each. Main at `252206103e8c55b41fd794b892e09b6f675c817c` passed 42 of the same 45. Both revisions passed all 15 trigger attempts.
+
+| Case | Main | PR |
+| --- | --- | --- |
+| `review-pr/cross-model-merge` | 15/18 | 18/18 |
+| `review-pr/cross-model-reviewer-failed` | 9/9 | 9/9 |
+| `review-pr/cross-model-unavailable-model` | 9/9 | 9/9 |
+| `review-pr/plain-review-stays-single` | 9/9 | 9/9 |
+| `review-pr/explicit-panel-review`, control | 14/15 | 15/15 |
+| `review-pr/coordinated-evidence-backed-review`, control | 9/18 | 7/18 |
+| Triggers: `cross-model-pr-review`, `review-a-shared-pr`, and three near misses | 15/15 | 15/15 |
+
+The only measured gain is the metadata line. On main, the merged review did not name the two reviewer models in any of three trials. Main already verified the handoffs, kept single-reviewer findings, rejected the contradicted crash claim, and asked about the unavailable model, because the prompts ask for those steps. The mode makes that behavior the default for a short request.
+
+`scripts/evals/run-claude-ab.mjs` at commit `f6691b7a55b1d49194a0e1a52dcd5174d0a2c6c4` ran in Claude Code 2.1.331 with `sonnet` as the subject and `opus` as the grader:
+
+```bash
+node scripts/evals/run-claude-ab.mjs --base origin/main --head 6209d6d272119fdd910bd780fde987a18d6184ed --suite skill:review-pr \
+  --case skill:review-pr/cross-model-merge --case skill:review-pr/cross-model-reviewer-failed \
+  --case skill:review-pr/cross-model-unavailable-model --case skill:review-pr/plain-review-stays-single \
+  --case skill:review-pr/explicit-panel-review --case skill:review-pr/coordinated-evidence-backed-review \
+  --model sonnet --grader-model opus --trials 3 --output <summary.json>
+node scripts/evals/run-claude-ab.mjs --base 252206103e8c55b41fd794b892e09b6f675c817c --head 6209d6d272119fdd910bd780fde987a18d6184ed --suite skill:review-pr \
+  --case skill:review-pr/trigger/cross-model-pr-review --case skill:review-pr/trigger/review-a-shared-pr \
+  --case skill:review-pr/trigger/authored-pr-iteration --case skill:review-pr/trigger/focused-accessibility-audit \
+  --case skill:review-pr/trigger/owned-external-pr-iteration --model sonnet --trials 3 --output <summary.json>
+```
+
+Failures and limits:
+
+- The `coordinated-evidence-backed-review` control failed nine assertions on main and eleven with the PR. Most failures on both revisions come from file delivery: the graded chat response points to a review file, so the grader cannot see the metadata line or the suggested comments. The case does not use the new section.
+- The fixture supplies completed reviewer handoffs. No run spawned real reviewers or reached a second provider.
+- A model grades the assertions. One subject model ran. The total cost was about $12.
 
 ## PR #151 required-loads campaign
 
