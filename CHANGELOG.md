@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Add an `engineering-standards` accessibility rule for `aria-activedescendant` composites: style the active item from its active-item state, because `:focus-visible` never matches an item that does not have DOM focus. ([#PR](https://github.com/ciampo/ai-instructions/pull/PR))
 - Add a cross-model mode to `review-pr`. Ask for a double, dual, two-agent, or cross-model review, or name two models. Two independent reviewers then review the same pinned snapshot, and the leading agent verifies every finding against the source and delivers one review. A plain review request still uses one agent. See ADR 0010. ([#154](https://github.com/ciampo/ai-instructions/pull/154))
 - Make `review-pr` load `review-simplicity` when the pull request is already in context, read its review rules in every review, and check both before delivery. It now reads the snapshot procedure only when no complete snapshot is supplied. ([#151](https://github.com/ciampo/ai-instructions/pull/151))
 - Make `iterate-pr-review` stop patching an area that it already fixed twice. It writes down what the fixes assume, compares the mechanism with different ones, and then continues, keeps the mechanism with a stated limit, replaces it, or reports the decision. Optional polish no longer opens a change round. `review-pr` and `address-pr-feedback` apply the same rule to repeated review rounds. ([#150](https://github.com/ciampo/ai-instructions/pull/150))

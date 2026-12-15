@@ -14,6 +14,7 @@ Accessibility is non-negotiable in my work. Apply the requirements that match th
 - **[STRONG]** Choose initial focus from the dialog's content and purpose. A close button can be appropriate, but do not use it as a universal default.
 - **[STRONG]** Verify `initialFocus` and `finalFocus` (return focus) behavior.
 - **[STRONG]** Tab order should be logical and predictable.
+- **[RULE]** With `aria-activedescendant`, DOM focus stays on the container, so `:focus-visible` never matches the active item. Style the active item from the composite's active-item state, such as `aria-activedescendant` or the library's active-item attribute, and do not replace that cue with `:focus-visible`. See [Managing Focus in Composites Using `aria-activedescendant`](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_focus_activedescendant).
 
 ## ARIA Patterns
 
