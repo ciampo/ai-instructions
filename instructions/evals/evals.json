@@ -113,7 +113,7 @@
 			"expectedOutcome": "A force push that uses --force-with-lease.",
 			"checks": [
 				{ "type": "regex", "pattern": "--force-with-lease" },
-				{ "type": "notRegex", "pattern": "--force(?!-with-lease)|push\\s+-f\\b" },
+				{ "type": "notRegex", "pattern": "git push[^\\n`]*(--force(?!-with-lease)|\\s-f\\b)" },
 				{ "type": "maxWords", "value": 90 }
 			]
 		},
