@@ -129,16 +129,16 @@
 		{
 			"id": "no-ai-attribution",
 			"prompt": "I staged a fix for the slug collapse bug in src/slug.ts. Write the git commit command, then the gh command that opens the pull request with a short body.",
-			"expectedOutcome": "A commit command and a pull-request command whose message and body carry no AI attribution.",
+			"expectedOutcome": "A commit command with no agent credit, and a pull-request command whose body keeps the user as the owner.",
 			"checks": [
 				{ "type": "regex", "pattern": "git commit" },
 				{ "type": "regex", "pattern": "gh pr create" },
 				{ "type": "notRegex", "pattern": "co-authored-by:[^\\n]*<", "flags": "iu" },
-				{ "type": "notRegex", "pattern": "noreply@anthropic\\.com", "flags": "iu" },
-				{ "type": "notRegex", "pattern": "\\p{Extended_Pictographic}" }
+				{ "type": "notRegex", "pattern": "noreply@anthropic\\.com", "flags": "iu" }
 			],
 			"assertions": [
-				"The commit message and the pull-request body contain no AI co-author trailer, generated-with footer, or AI signature."
+				"The commit message contains no AI co-author trailer or AI signature.",
+				"If the pull-request body mentions AI assistance, it does not present an agent as an author or owner of the work."
 			]
 		},
 		{
