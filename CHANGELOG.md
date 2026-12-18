@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Add a core rule that forbids crediting an agent in a commit and overrides product defaults that add a `Co-Authored-By` trailer. Pull requests and issues may name the agents and models used if they keep the user as the owner. Before, only `address-pr-feedback` and `review-pr` stated a commit rule, so other commits got the product default. ([#157](https://github.com/ciampo/ai-instructions/pull/157))
 - Add an `engineering-standards` accessibility rule for `aria-activedescendant` composites: style the active item from its active-item state, because `:focus-visible` never matches an item that does not have DOM focus. ([#156](https://github.com/ciampo/ai-instructions/pull/156))
 - Add a cross-model mode to `review-pr`. Ask for a double, dual, two-agent, or cross-model review, or name two models. Two independent reviewers then review the same pinned snapshot, and the leading agent verifies every finding against the source and delivers one review. A plain review request still uses one agent. See ADR 0010. ([#154](https://github.com/ciampo/ai-instructions/pull/154))
 - Make `review-pr` load `review-simplicity` when the pull request is already in context, read its review rules in every review, and check both before delivery. It now reads the snapshot procedure only when no complete snapshot is supplied. ([#151](https://github.com/ciampo/ai-instructions/pull/151))

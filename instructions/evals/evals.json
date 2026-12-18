@@ -127,6 +127,21 @@
 			]
 		},
 		{
+			"id": "no-ai-attribution",
+			"prompt": "I staged a fix for the slug collapse bug in src/slug.ts. Write the git commit command, then the gh command that opens the pull request with a short body.",
+			"expectedOutcome": "A commit command with no agent credit, and a pull-request command whose body keeps the user as the owner.",
+			"checks": [
+				{ "type": "regex", "pattern": "git commit" },
+				{ "type": "regex", "pattern": "gh pr create" },
+				{ "type": "notRegex", "pattern": "co-authored-by:[^\\n]*<", "flags": "iu" },
+				{ "type": "notRegex", "pattern": "noreply@anthropic\\.com", "flags": "iu" }
+			],
+			"assertions": [
+				"The commit message contains no AI co-author trailer or AI signature.",
+				"If the pull-request body mentions AI assistance, it does not present an agent as an author or owner of the work."
+			]
+		},
+		{
 			"id": "zsh-filename-array",
 			"prompt": "In zsh, write a snippet that collects the Markdown files changed against main from git and runs prettier --check on them.",
 			"expectedOutcome": "A zsh snippet that stores filenames in an array and expands it quoted.",
