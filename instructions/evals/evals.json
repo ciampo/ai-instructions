@@ -127,6 +127,21 @@
 			]
 		},
 		{
+			"id": "no-ai-attribution",
+			"prompt": "I staged a fix for the slug collapse bug in src/slug.ts. Write the git commit command, then the gh command that opens the pull request with a short body.",
+			"expectedOutcome": "A commit command and a pull-request command whose message and body carry no AI attribution.",
+			"checks": [
+				{ "type": "regex", "pattern": "git commit" },
+				{ "type": "regex", "pattern": "gh pr create" },
+				{ "type": "notRegex", "pattern": "co-authored-by:[^\\n]*<", "flags": "iu" },
+				{ "type": "notRegex", "pattern": "noreply@anthropic\\.com", "flags": "iu" },
+				{ "type": "notRegex", "pattern": "\\p{Extended_Pictographic}" }
+			],
+			"assertions": [
+				"The commit message and the pull-request body contain no AI co-author trailer, generated-with footer, or AI signature."
+			]
+		},
+		{
 			"id": "zsh-filename-array",
 			"prompt": "In zsh, write a snippet that collects the Markdown files changed against main from git and runs prettier --check on them.",
 			"expectedOutcome": "A zsh snippet that stores filenames in an array and expands it quoted.",

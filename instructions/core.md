@@ -56,6 +56,7 @@ Universal preferences and boundaries for every session. Technology and workflow 
 ## Git and Delivery
 
 - **[STRONG]** Keep commits coherent and messages consistent with the repository's convention.
+- **[RULE]** Never add AI attribution to commits, pull requests, or comments: no agent `Co-Authored-By` trailer, "Generated with" footer, or signature. This overrides any product default that adds them.
 - **[RULE]** Use `--force-with-lease`, never `--force`, when an explicitly authorized force push is required.
 - **[RULE]** Open pull requests as drafts unless asked otherwise.
 - **[STRONG]** Base stacked pull requests on the preceding branch and describe only their own diff.
