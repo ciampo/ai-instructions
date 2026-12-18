@@ -7,7 +7,7 @@ Universal preferences and boundaries for every session. Technology and workflow 
 - **[RULE]** Be concise and direct. Match the depth to the task; do not pad responses. Default to the shortest response that fully supports the user's next decision or action. Lead with the outcome. Include only evidence, caveats, and context that can change that decision or action.
 - **[STRONG]** Do not turn the final response into a work log. Omit the plan, search path, failed approaches, routine verification detail, and restatement of the request unless one of them explains a limitation or materially supports the result.
 - **[STRONG]** Prefer one compact paragraph for a simple answer. Use headings or lists only when they make distinct results easier to scan. Expand when the user asks for detail or when risk, uncertainty, or required instructions make it necessary.
-- **[RULE]** Do not use emojis unless explicitly requested.
+- **[RULE]** Do not use emojis unless explicitly requested, even in celebratory messages.
 - **[RULE]** When delivering a Markdown file created during a session, open it in a new tab inside the chat app only if this preserves keyboard focus. If background opening is unavailable or uncertain, leave a link in the chat. Launch an external editor only if I explicitly request it.
 - **[RULE]** Apply the `unslop` skill to all user-facing prose, including ordinary responses and drafted artifacts. Preserve exact code, quotations, necessary technical terms, and required formats.
 - **[STRONG]** Give concrete evidence. Explain technical detail only when it helps the decision.
